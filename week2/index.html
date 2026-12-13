@@ -1,52 +1,88 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Notices</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header>
     <h1>Campus Notices</h1>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#submit">Post a notice</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <!-- Navigation -->
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="#notices">Notices</a></li>
-      <li><a href="#deadlines">Deadlines</a></li>
-      <li><a href="#submit">Post a notice</a></li>
-    </ul>
-  </nav>
-
+  <!-- MAIN CONTENT -->
   <main>
 
-    <!-- Campus Notices -->
+    <!-- SECTION 1: NOTICES -->
     <section id="notices">
       <h2>Latest Notices</h2>
 
       <article class="notice">
         <h2>Library hours extended</h2>
-
         <p class="meta">
-          <time datetime="2026-10-12">
-            12 October 2026
-          </time>
+          <time datetime="2026-10-12">12 October 2026</time>
           ·
           <span class="tag">Academic</span>
         </p>
-
         <p>
           The library stays open until 9 PM during midterm week.
         </p>
       </article>
+
+      <article class="notice">
+        <h2>Enrollment for Second Semester</h2>
+        <p class="meta">
+          <time datetime="2026-12-15">15 December 2026</time>
+          ·
+          <span class="tag">Academic</span>
+        </p>
+        <p>
+          Students are reminded to complete their enrollment
+          requirements before the registration deadline.
+        </p>
+      </article>
+
+      <article class="notice">
+        <h2>Programming Contest Registration</h2>
+        <p class="meta">
+          <time datetime="2026-12-20">20 December 2026</time>
+          ·
+          <span class="tag">Event</span>
+        </p>
+        <p>
+          Registration is now open for the upcoming
+          programming contest. Interested students are
+          encouraged to participate.
+        </p>
+      </article>
+
     </section>
 
-    <!-- Upcoming Deadlines -->
+    <!-- SECTION 2: CATEGORIES AND DEADLINES -->
     <section id="deadlines">
+      <h2>Notice Categories</h2>
+
+      <ul>
+        <li>Academic</li>
+        <li>Events</li>
+        <li>General</li>
+      </ul>
+
       <h2>Upcoming deadlines</h2>
 
       <table>
@@ -69,11 +105,16 @@
             <td>Programming contest registration</td>
             <td>25 January</td>
           </tr>
+
+          <tr>
+            <td>Library book return deadline</td>
+            <td>30 January</td>
+          </tr>
         </tbody>
       </table>
     </section>
 
-    <!-- Post a Notice Form -->
+    <!-- SECTION 3: SUBMIT A NOTICE -->
     <section id="submit">
       <h2>Post a notice</h2>
 
@@ -131,9 +172,11 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
-    <p>College of Computer Science, DMMMSU-SLUC</p>
+    <p> ANDUYAN NATIONAL HIGH SCHOOL 
+      
+    </p>
   </footer>
 
 </body>
