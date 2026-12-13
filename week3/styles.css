@@ -1,0 +1,280 @@
+
+/* =====================================
+   1. CSS VARIABLES
+===================================== */
+
+:root {
+  --brand: #1d4e89;
+  --brand-soft: #e0ecf8;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --radius: 8px;
+}
+
+/* =====================================
+   2. BASE STYLING
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--page);
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* =====================================
+   3. HEADER - FLEXBOX
+===================================== */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+
+  background: var(--brand);
+  color: white;
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* =====================================
+   4. NAVIGATION - FLEXBOX
+===================================== */
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================
+   5. MAIN CONTENT
+===================================== */
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+/* =====================================
+   6. NOTICE CARDS - CSS GRID
+===================================== */
+
+.notices {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.notice {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================
+   7. NOTICE META AND TAGS
+===================================== */
+
+.meta {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--brand-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+/* =====================================
+   8. FORM STYLING
+===================================== */
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--brand);
+}
+
+/* =====================================
+   9. BUTTON
+===================================== */
+
+button {
+  background: var(--brand);
+  color: white;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #163b69;
+}
+
+/* =====================================
+   10. SIDEBAR AND TABLE
+===================================== */
+
+aside {
+  min-width: 0;
+  padding: 16px;
+}
+
+table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+/* Keep table cells readable */
+th {
+  background: var(--brand-soft);
+}
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+footer {
+  background: var(--brand);
+  color: white;
+  text-align: center;
+  padding: 16px;
+}
+
+/* =====================================
+   12. TABLET - TWO COLUMNS
+   600px and above
+===================================== */
+
+@media (min-width: 600px) {
+
+  .notices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =====================================
+   13. DESKTOP - THREE COLUMNS
+   960px and above
+===================================== */
+
+@media (min-width: 960px) {
+
+  body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+
+  header {
+    grid-area: header;
+    padding: 24px 32px;
+  }
+
+  main {
+    grid-area: main;
+    min-width: 0;
+  }
+
+  aside {
+    grid-area: aside;
+    align-self: start;
+    padding: 24px 16px;
+  }
+
+  footer {
+    grid-area: footer;
+  }
+
+  .notices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
